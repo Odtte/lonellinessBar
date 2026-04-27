@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шкала самотності</title>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div id="screen-onboarding" class="glass-card fade-in">
+        <h1>Шкала самотності</h1>
+        <div class="subtitle">Автори: Д. Рассел, Л. Пепло, М. Фергюсон</div>
+        
+        <div class="info-box">
+            Опитувальник призначений для дослідження рівня суб’єктивного відчуття людиною своєї самотності. <br><br>
+            <strong>Важливо:</strong> Стан самотності може бути пов’язано з тривожністю, соціальною ізоляцією, депресією, нудьгою. Необхідно розрізняти самотність як стан вимушеної ізоляції і як прагнення до самотності, потребу в ньому.
+        </div>
+
+        <p class="instruction-text"><strong>Інструкція:</strong> Вам пропонується ряд тверджень. Розгляньте послідовно кожне і оцініть з погляду частоти їх прояву стосовно до вашого життя.</p>
+
+        <input type="text" id="respondent-name" placeholder="Введіть ім'я або ID респондента (необов'язково)">
+        
+        <button class="btn-primary" onclick="startTest()">Розпочати тест</button>
+    </div>
+
+    <div id="screen-test" class="glass-card hidden">
+        <div class="progress-text"><span id="current-q-num">1</span> / 20</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-text fade-in" id="question-text">Завантаження...</div>
+
+        <div class="options-grid">
+            <button class="option-btn" onclick="handleAnswer(3, 'Часто')">Часто</button>
+            <button class="option-btn" onclick="handleAnswer(2, 'Іноді')">Іноді</button>
+            <button class="option-btn" onclick="handleAnswer(1, 'Рідко')">Рідко</button>
+            <button class="option-btn" onclick="handleAnswer(0, 'Ніколи')">Ніколи</button>
+        </div>
+    </div>
+
+    <div id="screen-results" class="glass-card hidden">
+        <h2 class="results-title">Результати тесту</h2>
+        
+        <div class="score-circle" id="score-circle">
+            <div class="score-value" id="score-display">0</div>
+        </div>
+
+        <div class="interpretation" id="interpretation-text">...</div>
+
+        <button class="btn-primary" onclick="downloadReport()">Завантажити звіт (TXT)</button>
+        <button class="btn-secondary" onclick="restartTest()">Почати спочатку</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
